@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Buddy - Flashcard Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-brain"></i> AI Study Buddy</h1>
+            <p>Transform your study notes into interactive flashcards with AI</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-container">
+                    <h2><i class="fas fa-edit"></i> Paste Your Study Notes</h2>
+                    <textarea 
+                        id="studyNotes" 
+                        placeholder="Paste your study material here... (lecture notes, textbook content, articles, etc.)"
+                        rows="8"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="generateCards" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate Flashcards
+                        </button>
+                        <div class="loading" id="loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> AI is generating your flashcards...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards Section -->
+            <section class="flashcards-section" id="flashcardsSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-layer-group"></i> Your Flashcards</h2>
+                    <div class="card-controls">
+                        <button id="saveCards" class="btn btn-secondary">
+                            <i class="fas fa-save"></i> Save to Library
+                        </button>
+                        <button id="newCards" class="btn btn-outline">
+                            <i class="fas fa-plus"></i> Generate New Set
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flashcards-container" id="flashcardsContainer">
+                    <!-- Flashcards will be dynamically generated here -->
+                </div>
+                
+                <div class="navigation">
+                    <button id="prevCard" class="btn btn-nav" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span id="cardCounter">1 / 5</span>
+                    <button id="nextCard" class="btn btn-nav">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Saved Cards Library -->
+            <section class="library-section" id="librarySection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-bookmark"></i> Saved Flashcards</h2>
+                    <button id="backToGenerate" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i> Back to Generator
+                    </button>
+                </div>
+                <div class="library-grid" id="libraryGrid">
+                    <!-- Saved card sets will be displayed here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Flashcard Modal -->
+        <div class="modal" id="flashcardModal">
+            <div class="modal-content">
+                <div class="flashcard" id="modalFlashcard">
+                    <div class="card-front">
+                        <h3>Question</h3>
+                        <p id="modalQuestion"></p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Answer</h3>
+                        <p id="modalAnswer"></p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="flipCard" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Flip Card
+                    </button>
+                    <button id="closeModal" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

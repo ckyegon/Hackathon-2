@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=KX, initial-scale=1.0">
+    <title>AI Study Buddy - Flashcard Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><i class="fas fa-brain"></i> AI Study Buddy</h1>
+                    <p>Transform your study notes into interactive flashcards with AI</p>
+                </div>
+                <div class="header-right">
+                    <span id="planBadge" class="plan-badge" style="display:none;">Free</span>
+                    <div class="auth-buttons" id="authButtons">
+                        <button id="loginBtn" class="btn btn-outline">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <button id="signupBtn" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </button>
+                    </div>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <div class="user-info">
+                            <span id="userName">Welcome, User!</span>
+                            <div class="user-dropdown">
+                                <button id="userDropdownBtn" class="btn btn-outline">
+                                    <i class="fas fa-user"></i> <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="dropdown-menu" id="dropdownMenu">
+                                    <a href="#" id="profileLink"><i class="fas fa-user"></i> Profile</a>
+                                    <a href="#" id="subscriptionLink"><i class="fas fa-crown"></i> Subscription</a>
+                                    <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-container">
+                    <h2><i class="fas fa-edit"></i> Paste Your Study Notes</h2>
+                    <textarea 
+                        id="studyNotes" 
+                        placeholder="Paste your study material here... (lecture notes, textbook content, articles, etc.)"
+                        rows="8"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="generateCards" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate Flashcards
+                        </button>
+                        <div class="loading" id="loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> AI is generating your flashcards...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards Section -->
+            <section class="flashcards-section" id="flashcardsSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-layer-group"></i> Your Flashcards</h2>
+                    <div class="card-controls">
+                        <button id="saveCards" class="btn btn-secondary">
+                            <i class="fas fa-save"></i> Save to Library
+                        </button>
+                        <button id="newCards" class="btn btn-outline">
+                            <i class="fas fa-plus"></i> Generate New Set
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flashcards-container" id="flashcardsContainer">
+                    <!-- Flashcards will be dynamically generated here -->
+                </div>
+                
+                <div class="navigation">
+                    <button id="prevCard" class="btn btn-nav" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span id="cardCounter">1 / 5</span>
+                    <button id="nextCard" class="btn btn-nav">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Saved Cards Library -->
+            <section class="library-section" id="librarySection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-bookmark"></i> Saved Flashcards</h2>
+                    <button id="backToGenerate" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i> Back to Generator
+                    </button>
+                </div>
+                <div class="library-grid" id="libraryGrid">
+                    <!-- Saved card sets will be displayed here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Flashcard Modal -->
+        <div class="modal" id="flashcardModal">
+            <div class="modal-content">
+                <div class="flashcard" id="modalFlashcard">
+                    <div class="card-front">
+                        <h3>Question</h3>
+                        <p id="modalQuestion"></p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Answer</h3>
+                        <p id="modalAnswer"></p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="flipCard" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Flip Card
+                    </button>
+                    <button id="closeModal" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div class="modal" id="loginModal">
+            <div class="modal-content auth-modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+                    <button class="close-modal" id="closeLoginModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Username or Email</label>
+                        <input type="text" id="loginUsername" name="username_or_email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <p class="auth-switch">
+                            Don't have an account? <a href="#" id="showSignup">Sign up</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div class="modal" id="signupModal">
+            <div class="modal-content auth-modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+                    <button class="close-modal" id="closeSignupModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="signupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signupFirstName">First Name</label>
+                            <input type="text" id="signupFirstName" name="first_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupLastName">Last Name</label>
+                            <input type="text" id="signupLastName" name="last_name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupUsername">Username</label>
+                        <input type="text" id="signupUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" name="password" required>
+                        <div class="password-strength" id="passwordStrength"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </button>
+                        <p class="auth-switch">
+                            Already have an account? <a href="#" id="showLogin">Login</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Subscription Modal -->
+        <div class="modal" id="subscriptionModal">
+            <div class="modal-content subscription-modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-crown"></i> Choose Your Plan</h2>
+                    <button class="close-modal" id="closeSubscriptionModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="subscription-plans" id="subscriptionPlans">
+                    <!-- Plans will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Modal -->
+        <div class="modal" id="profileModal">
+            <div class="modal-content auth-modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-user"></i> Your Profile</h2>
+                    <button class="close-modal" id="closeProfileModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="profileContent">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

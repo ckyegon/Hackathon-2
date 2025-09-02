@@ -1,0 +1,29 @@
+# AI Study Buddy - Requirements
+# Flask Backend Dependencies
+
+Flask==2.3.3
+Flask-CORS==4.0.0
+requests==2.31.0
+python-dotenv==1.0.0
+
+# Database Dependencies
+PyMySQL==1.1.0
+SQLAlchemy==2.0.21
+Flask-SQLAlchemy==3.0.5
+
+# AI/ML Dependencies
+transformers==4.33.2
+torch==2.0.1
+numpy==1.24.3
+
+# Development Dependencies
+pytest==7.4.2
+pytest-flask==1.2.0
+black==23.7.0
+flake8==6.0.0
+
+# Optional: For enhanced AI capabilities
+openai==0.28.0
+huggingface-hub==0.16.4
+
+
